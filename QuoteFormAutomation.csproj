@@ -22,12 +22,6 @@
 
   <ItemGroup>
     <Folder Include="Features\" />
-    <Folder Include="Framework\Helpers\" />
-    <Folder Include="Framework\Logging\" />
-    <Folder Include="Framework\Reporting\" />
-    <Folder Include="Hooks\" />
-    <Folder Include="Pages\" />
-    <Folder Include="StepDefinitions\" />
   </ItemGroup>
 
 </Project>

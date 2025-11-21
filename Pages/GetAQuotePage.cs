@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuoteFormAutomation.Framework
+namespace QuoteFormAutomation.Pages
 {
-    internal class ertert
+    internal class GetAQuotePage
     {
     }
 }
