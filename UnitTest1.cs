@@ -1,5 +1,6 @@
 using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium;
+using QuoteFormAutomation.Pages;
 
 namespace QuoteFormAutomation
 {
@@ -16,8 +17,16 @@ namespace QuoteFormAutomation
 
         }
 
-
         [Fact]
+        public void Test2()
+        {
+            driver.Navigate().GoToUrl("https://skryabin.com/market/quote.html");
+
+            GetAQuotePage quotePage = new GetAQuotePage(driver);
+            quotePage.SubmitQuote(new Customer());
+
+
+        }
         public void Test1()
         {
             driver.Navigate().GoToUrl("https://skryabin.com/market/quote.html");
