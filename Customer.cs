@@ -8,14 +8,14 @@ namespace QuoteFormAutomation
 {
     public class Customer
     {
-        public string Name { get; set; } = "John Doe";
-        public string FirstName { get; set; } = "John";
-        public string MiddleName { get; set; } = "William";
-        public string LastName { get; set; } = "Smith";
-        public string Username { get; set; } = "jsmith89";
-        public string Email { get; set; } = "jsmith@example.com";
-        public string Password { get; set; } = "SecurePass123!";
-        public string ConfirmPassword { get; set; } = "SecurePass123!";
+        public string Name { get; set; } = "Deepak S Nair";
+        public string FirstName { get; set; } = "Deepak";
+        public string MiddleName { get; set; } = "S";
+        public string LastName { get; set; } = "Nair";
+        public string Username { get; set; } = "deepak2025";
+        public string Email { get; set; } = "deepak@email.com";
+        public string Password { get; set; } = "Password123!";
+        public string ConfirmPassword { get; set; } = "Password123!";
         public bool AgreedToPrivacyPolicy { get; set; } = true;
     }
 }

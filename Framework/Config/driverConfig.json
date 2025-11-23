@@ -1,0 +1,20 @@
+{
+  "common": {
+    "headless": false,
+    "explicitWaitInSeconds": 10,
+    "maximizeWindow": true,
+    "pageLoadTimeoutInSeconds": 30
+  },
+  "drivers": {
+    "chrome": {
+      "args": [
+        "--disable-extensions"
+      ]       
+    },
+    "firefox": {
+      "args": [
+        "-private" 
+      ] 
+    }
+  }
+}

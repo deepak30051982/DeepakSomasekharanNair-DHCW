@@ -1,6 +1,7 @@
 using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium;
 using QuoteFormAutomation.Pages;
+using QuoteFormAutomation.Framework.Driver;
 
 namespace QuoteFormAutomation
 {
@@ -12,9 +13,7 @@ namespace QuoteFormAutomation
 
         public UnitTest1()
         {
-            driver = new ChromeDriver();
-            driver.Manage().Window.Maximize();
-
+            driver = DriverFactory.GetDriver("firefox");
         }
 
         [Fact]
@@ -33,15 +32,15 @@ namespace QuoteFormAutomation
 
 
             driver.FindElement(By.Id("name")).Click();
-            driver.FindElement(By.Id("firstName")).SendKeys("wwwww");
-            driver.FindElement(By.Id("middleName")).SendKeys("www");
-            driver.FindElement(By.Id("lastName")).SendKeys("wwwwwww");
+            driver.FindElement(By.Id("firstName")).SendKeys("Deepak");
+            driver.FindElement(By.Id("middleName")).SendKeys("S");
+            driver.FindElement(By.Id("lastName")).SendKeys("Nair");
             driver.FindElement(By.CssSelector(".ui-button-text-only")).
                 FindElement(By.XPath("//div[@aria-describedby='nameDialog']//button//span[text()='Save']")).Click();
 
 
-            driver.FindElement(By.Name("username")).SendKeys("john2025");
-            driver.FindElement(By.Name("email")).SendKeys("john.doe@email.com");
+            driver.FindElement(By.Name("username")).SendKeys("deepak2025");
+            driver.FindElement(By.Name("email")).SendKeys("deepak@email.com");
             driver.FindElement(By.Name("password")).SendKeys("Password123!");
             driver.FindElement(By.Name("confirmPassword")).SendKeys("Password123!");
 
@@ -56,7 +55,7 @@ namespace QuoteFormAutomation
 
         public void Dispose()
         {
-            driver.Quit();
+            DriverFactory.QuitDriver();
         }
     }
 }
