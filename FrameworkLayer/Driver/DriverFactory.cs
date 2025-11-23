@@ -16,7 +16,7 @@ namespace QuoteFormAutomation.Framework.Driver
         private static IWebDriver _driver;
         private static readonly object lockObj = new object();
 
-        public static IWebDriver GetDriver(string browser = "chrome")
+        public static IWebDriver GetDriver(FrameworkConfig frConfig, string browser = "chrome" )
         {
             if (_driver == null)
             {
@@ -24,7 +24,7 @@ namespace QuoteFormAutomation.Framework.Driver
                 {
                     if (_driver == null)
                     {
-                        var config = ConfigHelper.GetConfig();
+                        var config = ConfigHelper.GetDriverConfig(frConfig);
 
                         _driver = CreateDriver(browser.ToLower(), config);
 
@@ -106,6 +106,12 @@ namespace QuoteFormAutomation.Framework.Driver
                 _driver.Quit();
                 _driver = null;
             }
+        }
+
+        public static void QuitDriver(IWebDriver driver)
+        {
+            driver.Quit();
+            driver = null;          
         }
     }
 }

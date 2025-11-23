@@ -15,5 +15,10 @@ namespace QuoteFormAutomation.Framework.Helpers
             DirectoryInfo dir = new DirectoryInfo(baseDir);
             return dir.Parent.Parent.Parent.FullName;
         }
+
+        public static string GetFileContent(string path)
+        {
+            return File.ReadAllText(path);
+        }
     }
 }
