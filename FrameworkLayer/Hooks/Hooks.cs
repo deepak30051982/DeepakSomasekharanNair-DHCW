@@ -10,7 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuoteFormAutomation.Hooks
+namespace QuoteFormAutomation.FrameworkLayer.Hooks
 {
     [Binding]
     public class Hooks
