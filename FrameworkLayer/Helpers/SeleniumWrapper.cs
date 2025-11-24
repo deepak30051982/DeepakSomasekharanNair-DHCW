@@ -10,14 +10,14 @@ namespace QuoteFormAutomation.Framework.Helpers
         private readonly IWebDriver _driver;
         private readonly WebDriverWait _wait;
         private readonly int _defaultWaitSeconds;
-        IJavaScriptExecutor js;
+        IJavaScriptExecutor _js;
 
         public SeleniumWrapper(IWebDriver driver, int defaultWaitSeconds)
         {
             _driver = driver;
             _defaultWaitSeconds = defaultWaitSeconds;
             _wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(_defaultWaitSeconds));
-            js = (IJavaScriptExecutor)_driver;
+            _js = (IJavaScriptExecutor)_driver;
         }
 
         public void Navigate(string url)
@@ -38,15 +38,35 @@ namespace QuoteFormAutomation.Framework.Helpers
         }
 
         public string GetValue(By locator)
-        { 
+        {
             return GetText(locator);
+        }
+
+        public Dictionary<string, string> ReadBoostrapTableCells(By locator, By rowLovc, By labelLoc, By valueLoc)
+        {
+            var outerdiv = _driver.FindElement(locator);
+            IReadOnlyCollection<IWebElement> rows = outerdiv.FindElements(By.CssSelector("div[ng-repeat]"));
+            Dictionary<string, string> contents = new Dictionary<string, string>();
+
+            foreach (var row in rows)
+            {
+                string label = GetText(row.FindElement(labelLoc));
+                string value = GetText(row.FindElement(valueLoc));
+
+                contents.Add(label, value);
+            }
+
+            return contents;
         }
 
         public string GetText(By locator)
         {
             var element = _driver.FindElement(locator);
-             
-            string text  = element.Text;
+            return GetText(element);
+        }
+        public string GetText(IWebElement element)
+        {
+            string text = element.Text;
             if (String.IsNullOrEmpty(text))
             {
                 text = element.GetAttribute("innerText");
@@ -61,9 +81,9 @@ namespace QuoteFormAutomation.Framework.Helpers
 
                     if (String.IsNullOrEmpty(text))
                     {
-                        text = (string)js.ExecuteScript("return arguments[0].value;", element);
+                        text = (string)_js.ExecuteScript("return arguments[0].value;", element);
                     }
-                }                 
+                }
             }
             return text ?? string.Empty;
         }
@@ -79,7 +99,7 @@ namespace QuoteFormAutomation.Framework.Helpers
             }
             catch
             {
-                selected = (bool)js.ExecuteScript("return arguments[0].checked;", element);
+                selected = (bool)_js.ExecuteScript("return arguments[0].checked;", element);
             }
 
             return selected;

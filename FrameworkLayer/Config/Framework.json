@@ -1,5 +1,7 @@
 {
   "framework": {
-    "driverPath": "/ProjectLayer/Config/driverConfig.json"
+    "driverPath": "/ProjectLayer/Config/driverConfig.json",
+    "reportPath": "/ProjectLayer/TestResults/",
+    "screenshotPath": "/ProjectLayer/Screenshots/",
   } 
 }

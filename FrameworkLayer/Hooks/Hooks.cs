@@ -1,8 +1,10 @@
-﻿using OpenQA.Selenium;
+﻿using AventStack.ExtentReports;
+using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using QuoteFormAutomation.Framework.Driver;
 using QuoteFormAutomation.Framework.Entities;
 using QuoteFormAutomation.Framework.Helpers;
+using QuoteFormAutomation.Framework.Reporting;
 using Reqnroll;
 using System;
 using System.Collections.Generic;
@@ -30,6 +32,7 @@ namespace QuoteFormAutomation.FrameworkLayer.Hooks
             _config = ConfigHelper.GetFrameworkConfig();
             _driver = DriverFactory.GetDriver(_config, "firefox");
             _scenarioContext.Set(_driver, "WebDriver");
+            _scenarioContext.Set(_config, "FrConfig");
         }
 
 
@@ -40,6 +43,6 @@ namespace QuoteFormAutomation.FrameworkLayer.Hooks
             {
                 driver.Quit();
             }
-        }
+        }         
     }
 }

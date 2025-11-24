@@ -14,5 +14,7 @@ namespace QuoteFormAutomation.Framework.Entities
     public class Framework
     {
         public string driverPath { get; set; }
+        public string reportPath { get; set; }
+        public string screenshotPath { get; set; }
     }
 }

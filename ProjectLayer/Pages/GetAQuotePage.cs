@@ -17,13 +17,13 @@ namespace QuoteFormAutomation.Pages
         SeleniumWrapper _wrapper;
 
         private readonly By NameField = By.CssSelector("input[ng-model='formData.name']");
-        private readonly By FirstNameField = By.CssSelector("input[ng-model='formData.firstName']");
+        private readonly By FirstNameField = By.CssSelector("input[ng-model='formData.firstName']");        
         private readonly By MiddleNameField = By.CssSelector("input[ng-model='formData.middleName']");
         private readonly By LastNameField = By.CssSelector("input[ng-model='formData.lastName']");
         private readonly By SaveField = By.XPath("//div[@aria-describedby='nameDialog']//button//span[text()='Save']");
         private readonly By UsernameField = By.CssSelector("input[ng-model='formData.username']");
         private readonly By EmailField = By.CssSelector("input[ng-model='formData.email']");
-        private readonly By PasswordField = By.CssSelector("input[ng-model='formData.password']");
+        private readonly By PasswordField = By.CssSelector("input[ng-model='formData.password']"); 
         private readonly By ConfirmPasswordField = By.CssSelector("input[ng-model='formData.confirmPassword']");
         private readonly By AgreedToPrivacyPolicyField = By.CssSelector("input[ng-model='formData.agreedToPrivacyPolicy']");
         private readonly By EmailErrorLabel = By.Id("email-error");
@@ -78,7 +78,7 @@ namespace QuoteFormAutomation.Pages
         private void AddCredentials(Customer customer)
         {
             _wrapper.Type(UsernameField, customer.Username);
-            _wrapper.Type(PasswordField, customer.Password);
+            _wrapper.Type(PasswordField, customer.Password);        
             _wrapper.Type(ConfirmPasswordField, customer.ConfirmPassword);
         }
 
