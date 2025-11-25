@@ -32,6 +32,10 @@ namespace QuoteFormAutomation.Pages
         {
             Dictionary<string, string> contents = _wrapper.ReadBoostrapTableCells(OuterDiv, RowLoc, LabelLoc, ValueLoc);
 
+            IOHelper.WriteToFile($"---------", _config);
+            IOHelper.WriteToFile($"{DateTime.Now.ToLocalTime}", _config);
+            IOHelper.WriteToFile($"---------", _config);
+
             foreach (var kvp in contents)
             {
                 IOHelper.WriteToFile($"{kvp.Key} : {kvp.Value}", _config);
