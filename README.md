@@ -19,6 +19,6 @@
 2. clone the project to a local folder
 3. Open InstallDependancies.cmd - refresh nuget packages in the project
 4. Open RunAllTests.cmd -  run all tests in the feature file
-  once executions are complete the below will be seen
-  Failed!  - Failed:     1, Passed:     4, Skipped:     0, Total:     5, Duration: 1 m 5 s - QuoteFormAutomation.dll (net8.0)
+  <br> once executions are complete the below will be seen
+  <br> Failed!  - Failed:     1, Passed:     4, Skipped:     0, Total:     5, Duration: 1 m 5 s - QuoteFormAutomation.dll (net8.0)
 5. Kindly look for the \ProjectLayer\TestResults\ for the output file
