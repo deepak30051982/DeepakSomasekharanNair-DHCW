@@ -14,30 +14,26 @@ namespace QuoteFormAutomation.Framework.Driver
     public sealed class DriverFactory
     {
         private static IWebDriver _driver;
-        private static readonly object lockObj = new object();
 
-        public static IWebDriver GetDriver(FrameworkConfig frConfig, string browser = "chrome" )
+        public static IWebDriver GetDriver(FrameworkConfig frConfig, string browser = "chrome")
         {
-            if (_driver == null)
+
+
+            var config = ConfigHelper.GetDriverConfig(frConfig);
+
+            _driver = CreateDriver(browser.ToLower(), config);
+
+            if (config.common.maximizeWindow)
             {
-                lock (lockObj)
-                {
-                    if (_driver == null)
-                    {
-                        var config = ConfigHelper.GetDriverConfig(frConfig);
-
-                        _driver = CreateDriver(browser.ToLower(), config);
-
-                        if (config.common.maximizeWindow)
-                        {
-                            _driver.Manage().Window.Maximize();
-                        }
-                        _driver.Manage().Timeouts().PageLoad = TimeSpan.FromSeconds(config.common.pageLoadTimeoutInSeconds);
-                    }
-                }
+                _driver.Manage().Window.Maximize();
             }
+            _driver.Manage().Timeouts().PageLoad = TimeSpan.FromSeconds(config.common.pageLoadTimeoutInSeconds);
+
+
+
             return _driver;
         }
+
 
         private static IWebDriver CreateDriver(string browser, DriverConfig config)
         {
@@ -111,7 +107,7 @@ namespace QuoteFormAutomation.Framework.Driver
         public static void QuitDriver(IWebDriver driver)
         {
             driver.Quit();
-            driver = null;          
+            driver = null;
         }
     }
 }

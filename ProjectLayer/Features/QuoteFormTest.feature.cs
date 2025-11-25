@@ -18,7 +18,7 @@ namespace QuoteFormAutomation.ProjectLayer.Features
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Reqnroll", "3.0.0.0")]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     [global::Xunit.TraitAttribute("Category", "feature")]
-    [global::Xunit.TraitAttribute("Category", "getAQuote")]
+    [global::Xunit.TraitAttribute("Category", "regression")]
     public partial class GetAQuotePageInteractiveOptionsFeature : object, global::Xunit.IClassFixture<GetAQuotePageInteractiveOptionsFeature.FixtureData>, global::Xunit.IAsyncLifetime
     {
         
@@ -26,16 +26,18 @@ namespace QuoteFormAutomation.ProjectLayer.Features
         
         private static string[] featureTags = new string[] {
                 "feature",
-                "getAQuote"};
+                "regression"};
         
         private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("en-US"), "ProjectLayer/Features", "Get a Quote Page Interactive Options", @"  As a user,
   I want to verify that all interactive options on the ""Get a Quote"" page work correctly
   So that I can ensure the form behaves as expected and the quote submission process is successful.
 
-  Happy paths : 
+  positive scenarios : 
   1. enters and reset button clicked, all data cleared
   2. enters and refresh button clicked, page reloads and data cleared
   3. enters all mandatory fields, submits, quote number stored in Notepad file
+
+  negative scenarios : 
   4. misses mandatory fields, submits, error message displayed
   5. enters required fields with wrong email format", global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
         
@@ -163,7 +165,7 @@ namespace QuoteFormAutomation.ProjectLayer.Features
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Reset Button Clears All Fields", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 15
+#line 17
 this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -173,16 +175,16 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 16
+#line 18
  await testRunner.GivenAsync("the user is on the \"https://skryabin.com/market/quote.html\" page", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 17
+#line 19
  await testRunner.AndAsync("entered valid data into all required fields", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 18
+#line 20
  await testRunner.WhenAsync("the user clicks the Reset button", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 19
+#line 21
  await testRunner.ThenAsync("all fields should be cleared and the form should return to its initial state", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -206,7 +208,7 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Refresh Button Reloads the Page and Clears Data", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 22
+#line 24
 this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -216,16 +218,16 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 23
+#line 25
  await testRunner.GivenAsync("the user is on the \"https://skryabin.com/market/quote.html\" page", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 24
+#line 26
  await testRunner.AndAsync("entered valid data into all required fields", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 25
+#line 27
  await testRunner.WhenAsync("the user clicks the Refresh button", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 26
+#line 28
  await testRunner.ThenAsync("the page should reload fully and any previously entered data is cleared", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -249,7 +251,7 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Submit with All Mandatory Fields Stores Quote Number", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 29
+#line 31
 this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -259,22 +261,22 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 30
+#line 32
  await testRunner.GivenAsync("the user is on the \"https://skryabin.com/market/quote.html\" page", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 31
+#line 33
  await testRunner.AndAsync("entered valid data into all required fields and accepted the Privacy Policy", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 32
+#line 34
  await testRunner.WhenAsync("the user clicks the Submit button", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 33
+#line 35
  await testRunner.ThenAsync("the quote should be successfully submitted", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 34
+#line 36
  await testRunner.AndAsync("the system should display a Quote Number", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 35
+#line 37
  await testRunner.AndAsync("the Quote Number should be stored in a Notepad file", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }
@@ -298,7 +300,7 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Error When Mandatory Fields Missing", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 38
+#line 40
 this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -308,19 +310,19 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 39
+#line 41
  await testRunner.GivenAsync("the user is on the \"https://skryabin.com/market/quote.html\" page", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 40
+#line 42
  await testRunner.AndAsync("not all mandatory fields are filled", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 41
+#line 43
  await testRunner.WhenAsync("the user clicks the Submit button", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 42
+#line 44
  await testRunner.ThenAsync("an error \"This field is required.\" should be displayed", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 43
+#line 45
  await testRunner.AndAsync("the quote should not be submitted", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }
@@ -344,7 +346,7 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Error displayed for invalid email format", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 46
+#line 48
 this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -354,19 +356,19 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 47
+#line 49
  await testRunner.GivenAsync("the user is on the \"https://skryabin.com/market/quote.html\" page", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 48
+#line 50
  await testRunner.AndAsync("entered valid data into all required fields except the Email field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 49
+#line 51
  await testRunner.WhenAsync("the user clicks the Submit button", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 50
+#line 52
  await testRunner.ThenAsync("an error \"Please enter a valid email address.\" should be displayed", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 51
+#line 53
  await testRunner.AndAsync("the quote should not be submitted", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }

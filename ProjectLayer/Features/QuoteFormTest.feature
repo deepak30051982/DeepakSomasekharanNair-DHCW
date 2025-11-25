@@ -1,13 +1,15 @@
-﻿@feature @getAQuote
+﻿@feature @regression
 Feature: Get a Quote Page Interactive Options
   As a user,
   I want to verify that all interactive options on the "Get a Quote" page work correctly
   So that I can ensure the form behaves as expected and the quote submission process is successful.
 
-  Happy paths : 
+  positive scenarios : 
   1. enters and reset button clicked, all data cleared
   2. enters and refresh button clicked, page reloads and data cleared
   3. enters all mandatory fields, submits, quote number stored in Notepad file
+
+  negative scenarios : 
   4. misses mandatory fields, submits, error message displayed
   5. enters required fields with wrong email format
   

@@ -14,12 +14,13 @@ namespace QuoteFormAutomation.Pages
     public class QuoteReponsePage
     {
         private readonly IWebDriver _driver;
-        SeleniumWrapper _wrapper; 
+        SeleniumWrapper _wrapper;
 
         private readonly By OuterDiv = By.CssSelector("#quotePageResult .form-container .row > div");
         private readonly By RowLoc = By.CssSelector("div[ng-repeat]");
         private readonly By LabelLoc = By.TagName("span");
-        private readonly By ValueLoc = By.TagName("b"); 
+        private readonly By ValueLoc = By.TagName("b");
+        private readonly By ApplicationSubmitLoc = By.CssSelector("#quotePageResult fieldset > legend.applicationResult");
 
         public QuoteReponsePage(IWebDriver driver)
         {
@@ -36,6 +37,8 @@ namespace QuoteFormAutomation.Pages
                 IOHelper.WriteToFile($"{kvp.Key} : {kvp.Value}", _config);
             }
         }
-    
+
+        public string GetApplicationSubmissionResult() => _wrapper.GetText(ApplicationSubmitLoc);
+
     }
 }

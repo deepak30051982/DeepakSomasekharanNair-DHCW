@@ -1,1 +1,3 @@
-﻿dotnet restore QuoteFormAutomation.csproj
+﻿cd /d "%~dp0"
+dotnet restore QuoteFormAutomation.csproj
+pause

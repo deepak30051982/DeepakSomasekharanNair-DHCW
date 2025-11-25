@@ -4,6 +4,7 @@ using QuoteFormAutomation.Framework.Entities;
 using QuoteFormAutomation.Framework.Helpers;
 using QuoteFormAutomation.Pages;
 using Reqnroll;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace QuoteFormAutomation.ProjectLayer.StepDefinitions
 {
@@ -58,7 +59,7 @@ namespace QuoteFormAutomation.ProjectLayer.StepDefinitions
         [When("the user clicks the Refresh button")]
         public void WhenTheUserClicksTheRefreshButton()
         {
-            _quotePage.ResetPage();
+            _quotePage.RefreshPage();
         }
 
         [Then("the page should reload fully and any previously entered data is cleared")]
@@ -88,13 +89,13 @@ namespace QuoteFormAutomation.ProjectLayer.StepDefinitions
         [Then("the quote should be successfully submitted")]
         public void ThenTheQuoteShouldBeSuccessfullySubmitted()
         {
-            
+            Assert.Equal("Submitted Application", _responsePage.GetApplicationSubmissionResult());
         }
 
         [Then("the system should display a Quote Number")]
         public void ThenTheSystemShouldDisplayAQuoteNumber()
         {
-          
+          //Not applicable
         }
 
         [Then("the Quote Number should be stored in a Notepad file")]
