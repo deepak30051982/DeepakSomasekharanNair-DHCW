@@ -1,6 +1,6 @@
 # **Technology**
 
-## IDE Used - Visual studio 2022
+IDE Used - Visual studio 2022
 1. Coding done in C#  & .Net version 8.0
 2. BDD - Specflow (Reqnroll)
 3. Reporting - Text file
