@@ -16,6 +16,7 @@ namespace QuoteFormAutomation.Pages
         private readonly IWebDriver _driver;
         SeleniumWrapper _wrapper;
 
+
         private readonly By OuterDiv = By.CssSelector("#quotePageResult .form-container .row > div");
         private readonly By RowLoc = By.CssSelector("div[ng-repeat]");
         private readonly By LabelLoc = By.TagName("span");
